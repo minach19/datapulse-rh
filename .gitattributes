@@ -1,0 +1,5 @@
+# Les scripts shell sont exécutés dans un conteneur Linux : fins de ligne LF obligatoires
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf

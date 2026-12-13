@@ -1,0 +1,18 @@
+# secrets et configuration locale
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# fichiers RH réels : ne jamais les publier
+data/private/
+
+# divers
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,27 @@
+# DataPulse RH : base PostgreSQL prête à l'emploi.
+#   docker compose up -d     -> crée la base et lance sql/run_all.sql (au premier démarrage)
+#   docker compose down -v   -> supprime le conteneur ET les données (pour tout reconstruire)
+services:
+  db:
+    image: postgres:17
+    container_name: datapulse-db
+    environment:
+      POSTGRES_USER: postgres
+      # mot de passe de développement ; à changer via un fichier .env (voir .env.example)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-datapulse}
+      POSTGRES_DB: datapulse
+    ports:
+      # 5433 côté machine pour ne pas entrer en conflit avec un PostgreSQL local sur 5432
+      - "${DATAPULSE_PORT:-5433}:5432"
+    volumes:
+      - ./sql:/sql:ro
+      - ./docker/init.sh:/docker-entrypoint-initdb.d/01_datapulse.sh:ro
+      - datapulse_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d datapulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  datapulse_data:
